@@ -22,9 +22,14 @@ light_state.cpp
   - DDP support
   - always load preferences
   - add linkage for aux lights to control main lights
+  - implements forced_addr and forced_hash in preferences setup
+  - defaults an unknown saved color mode to color temperature
+  - restores every saved color channel at boot, not just those of the active mode
 
 light_state.h
   - includes, variables, functions needed for DDP support
+  - adds declarations for forced_addr and forced_hash
+  - makes save_remote_values_() public
 
 transformers.h
   - changes gamma curve for transitions to tasmota's fast gamma table (the old one)
