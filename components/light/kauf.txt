@@ -1,9 +1,6 @@
 __init__.py
   - forced addr and hash options
 
-base_light_effects.h
-  - restore color temp after flicker
-
 light_call.cpp
   - suppress warning messages if color temp is within 1.0 mireds so we can undershoot or overshoot non-integer values that are hard to get exact.
 
