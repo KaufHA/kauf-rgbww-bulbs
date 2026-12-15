@@ -154,6 +154,10 @@ class LightState : public EntityBase, public Component {
 
   void set_ddp_debug(int ddp_debug) { this->ddp_debug_ = ddp_debug; }
 
+  // KAUF: false sends received DDP RGB values to the RGB LEDs only, with no blending into CW/WW
+  void set_ddp_white_blend(bool ddp_white_blend) { this->ddp_white_blend_ = ddp_white_blend; }
+  bool get_ddp_white_blend() const { return this->ddp_white_blend_; }
+
   void set_next_write() { this->next_write_ = true; }
 
   /** The current values of the light as outputted to the light.
@@ -532,6 +536,7 @@ class LightState : public EntityBase, public Component {
   // KAUF: variables for wled/ddp
   bool use_wled_ = false;
   uint32_t ddp_debug_ = 0;
+  bool ddp_white_blend_ = true;
 };
 
 }  // namespace esphome::light

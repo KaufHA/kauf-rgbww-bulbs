@@ -157,11 +157,14 @@ void KaufRGBWWLight::write_state(light::LightState *state) {
 
     float inv_ct = 1.0f - ct;
 
-    // get minimum of input rgb values for blending into white
-    float min_val;
-    if ( (red <= green) && (red <= blue) ) { min_val = red;   } else
-    if ( green <= blue )                   { min_val = green; } else
-                                           { min_val = blue;  }
+    // get minimum of input rgb values for blending into white.
+    // skipped for DDP values when white blend is disabled, so received RGB values drive only the RGB LEDs.
+    float min_val = 0.0f;
+    if ( !state->current_values.use_raw || state->get_ddp_white_blend() ) {
+        if ( (red <= green) && (red <= blue) ) { min_val = red;   } else
+        if ( green <= blue )                   { min_val = green; } else
+                                               { min_val = blue;  }
+    }
 
 
     float scaled_red, scaled_green, scaled_blue, scaled_warm, scaled_cold;

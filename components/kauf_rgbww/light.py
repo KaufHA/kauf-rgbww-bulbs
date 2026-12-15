@@ -56,6 +56,8 @@ def validate_kauf_light(value):
             raise cv.Invalid("Aux KAUF Light should not have a cold_rgb light.")
         if value["aux"] in ("warm", "cold") and "main_light" not in value:
             raise cv.Invalid("Aux KAUF Light with aux: warm/cold requires a main_light.")
+        if ( "ddp_white_blend" in value ):
+            raise cv.Invalid("Aux KAUF Light should not have ddp_white_blend.")
         if value["aux"] is True and "main_light" in value:
             raise cv.Invalid("Use aux: warm or aux: cold instead of aux: true when specifying main_light.")
 
@@ -91,6 +93,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional("warm_rgb"): cv.use_id(light.LightState),
             cv.Optional("aux", default=False): cv.Any(cv.boolean, cv.one_of("main", "warm", "cold", lower=True)),
             cv.Optional("main_light"): cv.use_id(light.LightState),
+            cv.Optional("ddp_white_blend"): cv.boolean,
         }
     ),
     cv.has_none_or_all_keys(
@@ -141,6 +144,11 @@ async def to_code(config):
 
     # register light
     light_state = await light.register_light(var, config)
+
+    # DDP white blend lives on the LightState so YAML lambdas can change it at runtime
+    if "ddp_white_blend" in config:
+        state_var = await cg.get_variable(config[CONF_ID])
+        cg.add(state_var.set_ddp_white_blend(config["ddp_white_blend"]))
 
     # aux light registers itself with the main light
     if config["aux"] in ("warm", "cold") and "main_light" in config:
