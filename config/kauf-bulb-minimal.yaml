@@ -24,9 +24,9 @@ esphome:
   name: $name
   project:
     name: "Kauf.RGBWW"
-    version: "1.994(m)"
+    version: "2.021(m)"
 
-  min_version: 2026.1.0
+  min_version: 2025.7.0
 
 
 # https://esphome.io/components/wifi.html
@@ -40,8 +40,6 @@ wifi:
   output_power: 17
 
   ap:
-
-  min_auth_mode: WPA2
 
 
 captive_portal:     # https://esphome.io/components/captive_portal.html

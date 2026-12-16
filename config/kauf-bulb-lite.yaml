@@ -20,10 +20,8 @@ substitutions:
 
   # https://esphome.io/components/esphome.html#esphome-creators-project
   project_name: Kauf.RGBWW
-  project_ver_num: "1.994"
+  project_ver_num: "2.021"
   project_ver_let: l
-
-  sub_4m: "false"
 
   sub_on_turn_on:  script_do_nothing
   sub_on_turn_off: script_do_nothing
@@ -81,11 +79,11 @@ esphome:
         # set default values for template sensors, otherwise they are unknown.
       - binary_sensor.template.publish:
           id: sensor_4m
-          state: $sub_4m
+          state: !lambda 'return ESP.getFlashChipRealSize() >= 4194304;'
 
       - script.execute: script_quick_boot
 
-  min_version: 2026.1.0
+  min_version: 2026.12.0
 
 
 # https://esphome.io/components/button/index.html
@@ -180,6 +178,7 @@ output:
 light:
   - platform: rgbww
     id: kauf_light
+    write_on_setup: true
     default_transition_length: $sub_default_transition_length
     name: ""
     red: pwm_red

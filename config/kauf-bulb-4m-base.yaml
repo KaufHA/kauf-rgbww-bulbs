@@ -1,5 +1,4 @@
 substitutions:
-  sub_4m: "true"
   sub_import_url: github://KaufHA/kauf-rgbww-bulbs/config/kauf-bulb-4m.yaml
 
 esp8266:

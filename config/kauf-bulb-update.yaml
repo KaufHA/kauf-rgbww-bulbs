@@ -2,7 +2,7 @@ substitutions:
   project_ver_let: u
   sub_update_source: http://kaufha.com/kauf-manifests/bulb/manifest.json
   sub_update_release_url: https://github.com/KaufHA/kauf-rgbww-bulbs/releases/latest
-  sub_update_firmware_url: https://github.com/KaufHA/kauf-rgbww-bulbs/releases/latest/download/kauf-bulb-v{version}-update-1m.bin.gz
+  sub_update_firmware_url: https://github.com/KaufHA/kauf-rgbww-bulbs/releases/latest/download/kauf-bulb-v{version}-update-{flash}.bin.gz
 
 
 packages:

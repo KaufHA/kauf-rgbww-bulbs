@@ -86,7 +86,7 @@ The following entities will be created by the bulbs, and available from the web 
 
 ***Warm RGB*** light entity - Disabled by default.  Allows the definition of an RGB value that will be mixed in with the warm white LEDs when the bulb is in color temperature mode.  This entity is not meant to directly control the bulb.
 
-***Effect*** select entity - Used to enable and disable DDP.
+***Effect*** select entity - Used to enable and disable DDP.  "WLED / DDP (no white blend)" enables DDP and sends the received RGB values to the RGB LEDs only, without blending into the white LEDs.  See DDP White Blend below.
 
 ### Configuration Entities - Precompiled Binaries Only
 
@@ -125,6 +125,15 @@ DDP functionality needs to be enabled by changing the "Effect" select entity to 
 **DDP Brightness:** If the corresponding light entity in Home Assistant is on, then received DDP packets will be scaled to the brightness of the Home Assistant light entity.  If the corresponding light entity is off in Home Assistant, then the DDP packet will be displayed as-is without brightness scaling.
 
 **Chaining:** If a DDP packet has enough channel data for more than one bulb, the bulb will take the first three channels (R,G,B) for itself and send the remaining data to the next higher IP address.  Each bulb will split up excess DDP packets into two new DDP packets, allowing the DDP chain to tree out much faster than linear propagation.
+
+**DDP White Blend:** By default, the portion common to all three received channels (the lowest of the R, G, and B values) is moved from the RGB LEDs to the white LEDs, the same as when setting an RGB color from Home Assistant.  This makes whites and pastels brighter.  Select "WLED / DDP (no white blend)" in the "Effect" select entity to send the received RGB values to the RGB LEDs only.  White and pastel colors will be dimmer and may have a slight tint, but will match the other RGB pixels in your effect more closely.  This only affects colors received via DDP, not colors set from Home Assistant.
+
+When using kauf-bulb.yaml as a package, the white blend setting can also be set in yaml.  The "Effect" select entity will override this setting at boot-up if it is set to either WLED / DDP option.
+```yaml
+light:
+  - id: !extend kauf_light
+    ddp_white_blend: false
+```
 
 **Tasmota:** For Tasmota, the command `scheme 5` enables DDP and `scheme 0` disables DDP.
 
