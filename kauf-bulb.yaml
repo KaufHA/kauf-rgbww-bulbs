@@ -20,10 +20,9 @@ substitutions:
 
   # https://esphome.io/components/esphome.html#esphome-creators-project
   project_name: Kauf.RGBWW
-  project_ver_num: "2.02"
+  project_ver_num: "2.021"
   project_ver_let: y
 
-  sub_4m: "false"
   sub_import_url: github://KaufHA/kauf-rgbww-bulbs/kauf-bulb.yaml
 
   sub_on_turn_on:  script_do_nothing
@@ -79,12 +78,12 @@ external_components:
   - source:
       type: git
       url: https://github.com/KaufHA/common
-      ref: v2026.11.1
+      ref: v2026.12.0
     refresh: never
   - source:
       type: git
       url: https://github.com/KaufHA/kauf-rgbww-bulbs
-      ref: c2026.11.0
+      ref: c2026.12.0
     refresh: never
 
 
@@ -110,10 +109,10 @@ esphome:
         # set default values for template sensors, otherwise they are unknown.
         - binary_sensor.template.publish:
             id: sensor_4m
-            state: $sub_4m
+            state: !lambda 'return esphome::esp8266::flash_is_4m();'
         - script.execute: script_quick_boot
 
-  min_version: 2026.11.1
+  min_version: 2026.12.0
 
 
 # https://esphome.io/components/button/index.html
@@ -136,8 +135,6 @@ wifi:
 
   ap:
     ap_timeout: $wifi_ap_timeout
-
-  min_auth_mode: WPA2
 
   output_power: 14
 
@@ -174,7 +171,6 @@ safe_mode:
 
 # https://esphome.io/components/web_server.html
 web_server:
-  sensor_4m: $sub_4m
   js_url: https://kaufha.com/v2/www.js
   product: bulb
 
@@ -227,6 +223,7 @@ light:
   # Additive RGB light for Warm White
   - platform: kauf_rgbww
     id: warm_rgb
+    write_on_setup: true
     entity_category: config
     default_transition_length: 0ms
     icon: mdi:store-cog
@@ -241,6 +238,7 @@ light:
   # Additive RGB light for Cold White
   - platform: kauf_rgbww
     id: cold_rgb
+    write_on_setup: true
     entity_category: config
     default_transition_length: 0ms
     icon: mdi:store-cog-outline
@@ -255,6 +253,7 @@ light:
   # Main RGBWW light
   - platform: kauf_rgbww
     id: kauf_light
+    write_on_setup: true
     default_transition_length: 250ms
     name: ""
     red: pwm_red
@@ -284,13 +283,15 @@ select:
     options:
       - "None"
       - "WLED / DDP"
+      - "WLED / DDP (no white blend)"
     initial_option: "None"
     restore_value: true
     icon: mdi:string-lights
     on_value:
       - lambda: |-
-          if ( x == "WLED / DDP" ) { id(kauf_light).set_use_wled(true); }
-          else                     { id(kauf_light).set_use_wled(false); }
+          if      ( x == "WLED / DDP" )                  { id(kauf_light).set_ddp_white_blend(true);  id(kauf_light).set_use_wled(true); }
+          else if ( x == "WLED / DDP (no white blend)" ) { id(kauf_light).set_ddp_white_blend(false); id(kauf_light).set_use_wled(true); }
+          else                                           { id(kauf_light).set_use_wled(false); }
       - script.execute: script_save_changes
 
     entity_category: config
