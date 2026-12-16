@@ -1,13 +1,18 @@
-dev-common
-.esphome
-kauf-bulb-dev.yaml
-kauf-bulb-test.yaml
+# The only .gitignore in this repo. Patterns without a leading / apply in every folder.
+
+# ESPHome build folders, secrets and dev configs
+.esphome/
 secrets.yaml
-__pycache__
-ddp-strip-test.yaml
-test_components
-pantry-bulb.yaml
-kauf-bulb-local-update-all.yaml
-kauf-bulb-local-update-common.yaml
-kauf-bulb-local-update-light.yaml
-kauf-bulb-kb2.yaml
+.codex/
+*dev.yaml
+*test.yaml
+*.bin.gz
+*.bin
+
+
+# Python caches
+__pycache__/
+
+
+# ESPHome writes a .gitignore into every folder it compiles in; ignore those, keep only this one
+/*/**/.gitignore
