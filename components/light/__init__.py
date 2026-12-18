@@ -796,6 +796,12 @@ async def setup_light_core_(light_var, config, output_var):
     await entity_helpers.setup_entity_integrations(light_var, config)
     await lazy_load_setup("zigbee", "setup_light", light_var, config)
 
+    # KAUF: forced addr/hash
+    if "forced_hash" in config:
+        cg.add(light_var.set_forced_hash(config["forced_hash"]))
+    if "forced_addr" in config:
+        cg.add(light_var.set_forced_addr(config["forced_addr"]))
+
 
 def _light_component_config(config: ConfigType) -> ConfigType:
     """An addressable light's output takes setup_priority from the same config, and must be set up first."""
@@ -804,12 +810,6 @@ def _light_component_config(config: ConfigType) -> ConfigType:
         return config
     # The same gap as the defaults, HARDWARE and HARDWARE - 1
     return {**config, CONF_SETUP_PRIORITY: priority - 1}
-
-    # KAUF: forced addr/hash
-    if "forced_hash" in config:
-        cg.add(light_var.set_forced_hash(config["forced_hash"]))
-    if "forced_addr" in config:
-        cg.add(light_var.set_forced_addr(config["forced_addr"]))
 
 
 async def register_light(output_var, config):
