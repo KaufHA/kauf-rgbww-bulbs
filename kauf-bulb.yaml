@@ -20,7 +20,7 @@ substitutions:
 
   # https://esphome.io/components/esphome.html#esphome-creators-project
   project_name: Kauf.RGBWW
-  project_ver_num: "2.03"
+  project_ver_num: "2.04"
   project_ver_let: y
 
   sub_import_url: github://KaufHA/kauf-rgbww-bulbs/kauf-bulb.yaml
@@ -83,7 +83,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/KaufHA/kauf-rgbww-bulbs
-      ref: c2026.12.0
+      ref: c2026.12.1
     refresh: never
 
 
@@ -112,7 +112,7 @@ esphome:
             state: !lambda 'return esphome::esp8266::flash_is_4m();'
         - script.execute: script_quick_boot
 
-  min_version: 2026.12.0
+  min_version: 2026.12.1
 
 
 # https://esphome.io/components/button/index.html
