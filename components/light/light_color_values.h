@@ -235,8 +235,9 @@ class LightColorValues {
   /// Convert these light color values to a CT+BR representation with the given parameters.
   void as_ct(float color_temperature_cw, float color_temperature_ww, float *color_temperature,
              float *white_brightness) const {
-    // KAUF: Always return values
-    const float white_level = this->white_;
+    // KAUF: Always return values.  Only use white_ when the mode has RGB (like upstream); a stale
+    // saved white_ must not dim CT output on lights that can't set white (#114).
+    const float white_level = this->color_mode_ & ColorCapability::RGB ? this->white_ : 1;
     *color_temperature =
         (this->color_temperature_ - color_temperature_cw) / (color_temperature_ww - color_temperature_cw);
     *white_brightness = this->state_ * this->brightness_ * white_level;
