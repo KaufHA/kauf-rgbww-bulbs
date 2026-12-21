@@ -20,7 +20,7 @@ substitutions:
 
   # https://esphome.io/components/esphome.html#esphome-creators-project
   project_name: Kauf.RGBWW
-  project_ver_num: "2.04"
+  project_ver_num: "2.05"
   project_ver_let: l
 
   sub_on_turn_on:  script_do_nothing
@@ -104,8 +104,6 @@ wifi:
 
   ap:
     ap_timeout: $wifi_ap_timeout
-
-  min_auth_mode: WPA2
 
   output_power: 14
 

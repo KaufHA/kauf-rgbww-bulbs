@@ -23,6 +23,13 @@ wifi:
   forced_hash: 2048874009
 
 
+# remove Warm RGB / Cold RGB aux lights from binary update files.
+# They caused more confusion than they were worth, and old saved data for them could be bad (#114).
+light:
+  - id: !remove warm_rgb
+  - id: !remove cold_rgb
+
+
 # embed the web server's js file for binary update files
 web_server:
   local: true
