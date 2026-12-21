@@ -20,7 +20,7 @@ substitutions:
 
   # https://esphome.io/components/esphome.html#esphome-creators-project
   project_name: Kauf.RGBWW
-  project_ver_num: "2.04"
+  project_ver_num: "2.041"
   project_ver_let: y
 
   sub_import_url: github://KaufHA/kauf-rgbww-bulbs/kauf-bulb.yaml
@@ -83,7 +83,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/KaufHA/kauf-rgbww-bulbs
-      ref: c2026.12.1
+      ref: c2026.12.2
     refresh: never
 
 
